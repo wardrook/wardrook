@@ -12,11 +12,13 @@ That number is `169.254.169.254` in another spelling, so the verdict is `block`.
 
 ## Add it to your agent
 
-The hosted MCP server needs nothing installed. It takes a free key from [wardrook.com/start](https://wardrook.com/start?utm_source=github&utm_medium=readme) and also asks Wardrook's block list. In Claude Code, run this line.
+The hosted MCP server needs nothing installed, and it also asks Wardrook's block list. In Claude Code, run this line, then type `/mcp` and sign in.
 
 ```
-claude mcp add --transport http wardrook https://wardrook.com/api/mcp --header "Authorization: Bearer YOUR_KEY"
+claude mcp add --transport http wardrook https://wardrook.com/api/mcp
 ```
+
+Other clients take the same address, `https://wardrook.com/api/mcp`. You need a free key from [wardrook.com/start](https://wardrook.com/start?utm_source=github&utm_medium=readme) the first time. On a server, or in a client that cannot sign in, send that key as `Authorization: Bearer YOUR_KEY` or `X-API-Key: YOUR_KEY`.
 
 Your agent then has a `check_url` tool. An agent can forget to call a tool, so use the hook below when every link must be checked.
 
