@@ -1,0 +1,16 @@
+{
+  "name": "wardrook",
+  "version": "0.1.0",
+  "description": "Check a link before your AI agent opens it. Blocks internal addresses and cloud credential pages, on your machine, with no key.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/wardrook/wardrook.git" },
+  "homepage": "https://wardrook.com/docs?utm_source=github&utm_medium=readme",
+  "keywords": ["ssrf", "ai-agent", "mcp", "claude-code", "url", "security", "fetch"],
+  "engines": { "node": ">=20.18.1" },
+  "bin": { "wardrook": "bin/wardrook.js" },
+  "exports": { ".": "./src/index.js", "./rules": "./src/rules.js", "./cases": "./cases/addresses.json" },
+  "files": ["src", "bin", "cases"],
+  "scripts": { "test": "node --test" },
+  "dependencies": { "undici": "^7.0.0" }
+}

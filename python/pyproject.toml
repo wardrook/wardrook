@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wardrook"
+version = "0.1.0"
+description = "Check a link before your AI agent opens it. Blocks internal addresses and cloud credential pages, on your machine, with no key."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["ssrf", "ai-agent", "url", "security", "fetch"]
+
+[project.urls]
+Homepage = "https://wardrook.com/docs?utm_source=github&utm_medium=readme"
+Source = "https://github.com/wardrook/wardrook"
+
+[tool.hatch.build.targets.wheel]
+packages = ["wardrook"]
+
+[tool.hatch.build.targets.sdist]
+include = ["wardrook", "README.md"]
