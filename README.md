@@ -32,7 +32,7 @@ Install the hook with `npm install -g github:wardrook/wardrook`, then add this t
     "PreToolUse": [
       {
         "matcher": "WebFetch|mcp__.*",
-        "hooks": [{ "type": "command", "command": "wardrook hook", "timeout": 20 }]
+        "hooks": [{ "type": "command", "command": "wardrook hook", "timeout": 20, "onFailure": "block" }]
       }
     ]
   }
@@ -41,7 +41,7 @@ Install the hook with `npm install -g github:wardrook/wardrook`, then add this t
 
 A `block` denies the call. `warn` and `unknown` ask you. For `allow` the hook prints nothing, so your own permission rules still decide. It reads the `url`, `uri` and `urls` fields of a tool call, and asks you when it cannot read one. It does not read addresses inside a shell command, and it skips a `uri` that names an MCP resource, such as `docs://guide` or `file:///notes.txt`.
 
-Claude Code goes ahead with a call when a hook is missing or fails to start. Run `echo '{"tool_input":{"url":"http://127.0.0.1/"}}' | wardrook hook` once and look for `deny`.
+`"onFailure": "block"` makes Claude Code refuse the call when the hook is missing or fails. It needs Claude Code 2.1.295 or later, and an older version goes ahead with the call. To test the hook, run `echo '{"tool_input":{"url":"http://127.0.0.1/"}}' | wardrook hook` and look for `deny`.
 
 ## In your code
 
